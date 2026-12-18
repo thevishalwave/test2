@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+/* ───────────── Brand design system ───────────── */
+@theme {
+  --color-saffron: #e6a817; /* Primary Saffron Yellow */
+  --color-cream: #f8ebcb; /* Warm Cream */
+  --color-gold: #c98b24; /* Golden Yellow */
+  --color-brown: #382417; /* Dark Brown */
+  --color-ivory: #fff9ec; /* Soft Ivory */
+
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Manrope", sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(56 36 23 / 0.06), 0 12px 28px -14px rgb(56 36 23 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(56 36 23 / 0.08), 0 24px 44px -18px rgb(56 36 23 / 0.32);
+  --shadow-btn: 0 10px 22px -10px rgb(230 168 23 / 0.85);
+}
+
+/* ───────────── Base ───────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--color-saffron);
+  color: var(--color-brown);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-brown);
+  color: var(--color-ivory);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Keep the Devanagari brand line readable */
+.deva {
+  font-family: var(--font-deva);
+}
+
+/* ───────────── Components ───────────── */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    background: var(--color-saffron);
+    color: var(--color-brown);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    box-shadow: var(--shadow-btn);
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+    text-align: center;
+  }
+  .btn-primary:hover {
+    background: var(--color-gold);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    border: 1.5px solid rgb(56 36 23 / 0.28);
+    color: var(--color-brown);
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: transparent;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+    text-align: center;
+  }
+  .btn-outline:hover {
+    background: var(--color-brown);
+    border-color: var(--color-brown);
+    color: var(--color-ivory);
+  }
+
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    border: 1.5px solid rgb(248 235 203 / 0.45);
+    color: var(--color-cream);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  .btn-light:hover {
+    background: var(--color-cream);
+    color: var(--color-brown);
+  }
+
+  .card {
+    border-radius: 1.5rem;
+    border: 1px solid rgb(201 139 36 / 0.22);
+    background: #fffdf7;
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: rgb(230 168 23 / 0.6);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-saffron);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem);
+    color: var(--color-brown);
+  }
+
+  .lead {
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    line-height: 1.7;
+    color: rgb(56 36 23 / 0.78);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.9rem;
+    border: 1.5px solid rgb(56 36 23 / 0.18);
+    background: #fff;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--color-brown);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 4px rgb(230 168 23 / 0.25);
+  }
+  .field[aria-invalid="true"] {
+    border-color: #b42318;
+    background: #fff8f6;
+  }
+}
+
+/* ───────────── Scroll reveal ───────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image placeholder: branded, shown until the real PNG/JPG is added to /public/images */
+.img-fallback {
+  background:
+    radial-gradient(circle at 30% 20%, #fff9ec 0%, transparent 60%),
+    linear-gradient(160deg, #f8ebcb 0%, #f1dca8 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
